@@ -1,0 +1,11 @@
+city = ['Shanghai','Delhi','Jakarta','Seoul']
+
+for i in range(4):
+    ans = input(f"Turn {i},{4-i} to go:")
+    if ans in city:
+        city.remove(ans)
+
+if len(city) == 0:
+    print("All cities have been visited.")
+else:
+    print(f"Unvisited cities: {city}")

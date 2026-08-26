@@ -1,0 +1,5 @@
+def greet(who):
+    return f"hello {who}"
+
+print(greet("Jiang"))
+print(greet("YuFan"))

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>速查表：Python 字典</title>
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<h1>速查表：Python 字典</h1>
+<p><a href="../lessons/0001-dict-output.html">← 返回第 1 课</a></p>
+
+<h2>创建</h2>
+<pre><code>dic = {'name': 'Nile', 'length': '6650km', 'continent': 'Africa'}</code></pre>
+<p>键是字符串时<em>必须加引号</em>；不加引号 Python 会把它当成变量名，触发 <code>NameError</code>。</p>
+
+<h2>取单个值</h2>
+<pre><code>dic['length']        # → '6650km'
+dic.get('length')    # → '6650km'；键不存在时返回 None 而不报错</code></pre>
+
+<h2>三种遍历</h2>
+<table style="width:100%;border-collapse:collapse;font-size:.95rem;">
+  <tr style="border-bottom:2px solid #a0522d;text-align:left;">
+    <th style="padding:.4rem;">想要什么</th><th>方法</th><th>典型写法</th>
+  </tr>
+  <tr style="border-bottom:1px solid #e0d8cc;">
+    <td style="padding:.45rem;">只要键</td><td><code>dic.keys()</code></td>
+    <td><code>for k in dic: print(k)</code></td>
+  </tr>
+  <tr style="border-bottom:1px solid #e0d8cc;">
+    <td style="padding:.45rem;">只要值</td><td><code>dic.values()</code></td>
+    <td><code>for v in dic.values(): print(v)</code></td>
+  </tr>
+  <tr>
+    <td style="padding:.45rem;">键和值都要</td><td><code>dic.items()</code></td>
+    <td><code>for k, v in dic.items(): print(k, v)</code></td>
+  </tr>
+</table>
+<p>直接 <code>for k in dic:</code> 等价于 <code>for k in dic.keys():</code>。</p>
+
+<h2>增 / 改 / 删 / 查</h2>
+<pre><code>dic['river'] = 'Nile'    # 新增或覆盖
+del dic['river']         # 删除
+'length' in dic          # → True（判断键是否存在）
+len(dic)                 # → 3（键值对个数）</code></pre>
+
+<h2>一次性打印</h2>
+<pre><code>print(dic)          # {'name': 'Nile', ...}
+print(dic.keys())   # dict_keys(['name', 'length', 'continent'])（同一行）
+print(list(dic))    # ['name', 'length', 'continent']（转成列表）</code></pre>
+<p>注意：<code>print(dic.keys())</code> 是<strong>一行</strong>输出；想一行一个，要用 for 循环。</p>
+
+<footer>来源：<a href="https://docs.python.org/zh-cn/3/tutorial/datastructures.html#dictionaries">Python 官方教程（中文）</a> · 有疑问随时问 Agent</footer>
+</body>
+</html>

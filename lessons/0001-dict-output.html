@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>第 1 课：输出字典的键、值、键值对</title>
+<link rel="stylesheet" href="../assets/course.css">
+<script src="../assets/quiz.js"></script>
+</head>
+<body>
+<h1>第 1 课：输出字典的键、值、键值对</h1>
+
+<p class="mission-note">🎯 和任务的关系：这一课教你完成今天的 EIC 作业 <code>river_dict.py</code>——把尼罗河字典按注释里的三种格式输出。学完你就能独立写完它。</p>
+
+<h2>1. 先修好第一行的报错</h2>
+<p>你现在运行 <code>river_dict.py</code> 会看到 <code>NameError: name 'name' is not defined</code>。原因：</p>
+<pre><code>dic = {name:'Nile', length:'6650km', continent:'Africa'}   # ✗ 错</code></pre>
+<p>Python 把 <code>name</code> 当成了<strong>变量名</strong>（去内存里找叫这个名字的变量），而不是字符串。字典的键是字符串时<strong>必须加引号</strong>：</p>
+<pre><code>dic = {'name':'Nile', 'length':'6650km', 'continent':'Africa'}  # ✓ 对</code></pre>
+<p>你上周的 <code>dic.py</code> 里其实写对了（<code>student = {'weight': ...}</code>），这次只是漏了。</p>
+
+<div class="quiz" data-quiz='{"q": "哪个写法能正确创建字典？", "options": ["dic = {name: \"Nile\"}", "dic = {\"name\": \"Nile\"}", "dic = (name: \"Nile\")"], "answer": 1, "explain": "键是字符串要加引号；字典用花括号 {}，冒号分隔键和值。"}'></div>
+
+<h2>2. 注释里的三种输出，对应三段代码</h2>
+
+<h3>① 第一段：<code>6650km</code> 和 <code>name / length / continent</code></h3>
+<p>第一行是<strong>按钥匙取值</strong>；后面三行是<strong>遍历所有键</strong>：</p>
+<pre><code>print(dic['length'])      # 6650km
+for key in dic:           # 直接 for 字典，拿到的是每个键
+    print(key)</code></pre>
+<p class="out">6650km
+name
+length
+continent</p>
+<p>注意：<code>print(dic.keys())</code> 会把三个键挤在<strong>一行</strong>输出（<code>dict_keys([...])</code>），想一行一个就得用 for 循环。</p>
+
+<h3>② 第二段：<code>Nile / 6650km / Africa</code> —— 只要值</h3>
+<pre><code>for value in dic.values():
+    print(value)</code></pre>
+<p class="out">Nile
+6650km
+Africa</p>
+
+<h3>③ 第三段：<code>name Nile</code> 这样的键值对</h3>
+<pre><code>for key, value in dic.items():
+    print(key, value)</code></pre>
+<p class="out">name Nile
+length 6650km
+continent Africa</p>
+<p><code>dic.items()</code> 每次给出"键, 值"一对，用两个变量接住。<code>print(key, value)</code> 中间自动加一个空格。</p>
+
+<div class="quiz" data-quiz='{"q": "想逐行输出 6650km 和 Africa（只要值），用哪个方法？", "options": ["for v in dic.keys()", "for v in dic.values()", "for v in dic.items()"], "answer": 1, "explain": "keys() 给键，values() 给值，items() 给键值对。三者配套记忆。"}'></div>
+
+<div class="quiz" data-quiz='{"q": "想逐行输出 name Nile 这样的\"键 值\"，哪行循环头正确？", "options": ["for k, v in dic.items():", "for k, v in dic.values():", "for k, v in dic.keys():"], "answer": 0, "explain": "items() 才成对给出键和值；values() 只有值，接两个变量会报错。"}'></div>
+
+<h2>3. 通用性小贴士</h2>
+<p>按你的习惯写成通用形式：把"取哪个键"换成变量，逻辑不用改——</p>
+<pre><code>wanted = 'length'          # 想看什么，只改这里
+print(dic[wanted])
+for key, value in dic.items():
+    print(key, value)      # 不管字典里是什么河、几个键，都对</code></pre>
+
+<h2>4. 动手任务（真正的反馈来自终端）</h2>
+<div class="practice">
+  <ol>
+    <li>修好 <code>river_dict.py</code> 第 1 行（加引号）。</li>
+    <li>把第 16 行的 <code>print(dic.keys())</code> 换成上面三段代码，对应注释三段输出。</li>
+    <li>运行 <code>python3 river_dict.py</code>，逐行对照注释，一致就过关。</li>
+  </ol>
+  <p>卡住了或有任何不明白的地方，<strong>直接在对话里问我</strong>——我是你的老师，随时可以追问。</p>
+</div>
+
+<h2>5. 课后阅读（推荐一手资料）</h2>
+<p>主资料：<a href="https://docs.python.org/zh-cn/3/tutorial/datastructures.html#dictionaries">Python 官方教程（中文）— 字典</a>，重点看 <code>keys()</code> / <code>values()</code> / <code>items()</code> 一节，约 5 分钟。</p>
+<p>速查：<a href="../reference/python-dict.html">Python 字典速查表</a>（已存入 reference/，以后随时翻）。</p>
+
+<footer>第 1 课 · 字典输出 — 完成动手任务后告诉我结果，我会据此安排第 2 课。</footer>
+</body>
+</html>

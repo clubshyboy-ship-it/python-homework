@@ -1,0 +1,7 @@
+def multiply(x, y):
+    return f"{x} * {y} = {x*y}"
+
+a = multiply(2,3)
+print(a + "a")
+multiply(4,5)
+multiply(6,7)   
